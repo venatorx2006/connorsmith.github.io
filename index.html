@@ -1,0 +1,150 @@
+<!-- Connor Smith - Budget Planner -->
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Monthly Budget Planner</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <h1>Monthly Budget Planner</h1>
+
+        <div class="app-description">
+            <p>This app helps you plan your month and keep track of what you spend. Enter your income, decide how much to spend in each category, then log your purchases as you make them.</p>
+            <p>Your plan is compared to the 50/30/20 rule: about 50% of income for needs, 30% for wants, and 20% for savings.</p>
+        </div>
+
+        <!-- getting the monthly income from the user -->
+        <div class="section">
+            <h2>Monthly Income</h2>
+            <p>Enter your take-home pay (after taxes).</p>
+
+            <div class="input-group">
+                <label for="income">Take-home pay:</label>
+                <input type="number" id="income" placeholder="Enter amount" min="0">
+            </div>
+        </div>
+
+        <!-- getting the planned amount for each category -->
+        <div class="section">
+            <h2>Planned Spending</h2>
+            <p>Enter how much you plan to spend in each category this month.</p>
+
+            <h3>Needs</h3>
+            <div class="input-group">
+                <label for="housing">Housing:</label>
+                <input type="number" id="housing" placeholder="0" min="0">
+            </div>
+            <div class="input-group">
+                <label for="groceries">Groceries:</label>
+                <input type="number" id="groceries" placeholder="0" min="0">
+            </div>
+            <div class="input-group">
+                <label for="transport">Transport:</label>
+                <input type="number" id="transport" placeholder="0" min="0">
+            </div>
+            <div class="input-group">
+                <label for="utilities">Utilities and phone:</label>
+                <input type="number" id="utilities" placeholder="0" min="0">
+            </div>
+
+            <h3>Wants</h3>
+            <div class="input-group">
+                <label for="eating-out">Eating out:</label>
+                <input type="number" id="eating-out" placeholder="0" min="0">
+            </div>
+            <div class="input-group">
+                <label for="subscriptions">Subscriptions:</label>
+                <input type="number" id="subscriptions" placeholder="0" min="0">
+            </div>
+            <div class="input-group">
+                <label for="shopping">Shopping and fun:</label>
+                <input type="number" id="shopping" placeholder="0" min="0">
+            </div>
+
+            <h3>Savings</h3>
+            <div class="input-group">
+                <label for="savings">Monthly savings:</label>
+                <input type="number" id="savings" placeholder="0" min="0">
+            </div>
+
+            <!-- appropriate functions are called when clicked on each button -->
+            <div>
+                <button onclick="calculateBudget()" class="calculate">Calculate Budget</button>
+                <button onclick="clearBudget()" class="clear">Clear</button>
+            </div>
+
+            <div id="budget-result" class="result">
+                <!-- result will be displayed here -->
+            </div>
+
+            <!-- budget assessment is displayed here -->
+            <div id="budget-assessment" class="assessment"></div>
+        </div>
+
+        <!-- logging each purchase -->
+        <div class="section">
+            <h2>Track Spending</h2>
+            <p>Log each purchase as you make it.</p>
+
+            <div class="input-group">
+                <label for="expense-category">Category:</label>
+                <select id="expense-category">
+                    <option value="housing">Housing</option>
+                    <option value="groceries">Groceries</option>
+                    <option value="transport">Transport</option>
+                    <option value="utilities">Utilities and phone</option>
+                    <option value="eating-out">Eating out</option>
+                    <option value="subscriptions">Subscriptions</option>
+                    <option value="shopping">Shopping and fun</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="expense-amount">Amount:</label>
+                <input type="number" id="expense-amount" placeholder="Enter amount" min="0">
+            </div>
+            <div class="input-group">
+                <label for="expense-note">Note:</label>
+                <input type="text" id="expense-note" placeholder="What was it for? (optional)">
+            </div>
+
+            <div>
+                <button onclick="addExpense()">Add Expense</button>
+                <button onclick="clearExpenseInputs()" class="clear">Clear Input</button>
+            </div>
+
+            <h3>Your Expenses <button id="clear-expenses-button" onclick="clearExpenses()">Clear All Expenses</button></h3>
+            <ul id="expense-list" class="expense-list"></ul>
+
+            <h3>Spending vs. Plan</h3>
+            <div id="total-spent" class="result"></div>
+            <ul id="spending-summary" class="summary-list"></ul>
+        </div>
+
+        <!-- savings goal calculator -->
+        <div class="section">
+            <h2>Savings Goal</h2>
+            <p>See how much you need to set aside each month.</p>
+
+            <div class="input-group">
+                <label for="goal-amount">Goal amount:</label>
+                <input type="number" id="goal-amount" placeholder="Enter amount" min="0">
+            </div>
+            <div class="input-group">
+                <label for="goal-months">Months to reach it:</label>
+                <input type="number" id="goal-months" placeholder="Enter months" min="1">
+            </div>
+
+            <div>
+                <button onclick="calculateGoal()" class="calculate">Calculate Goal</button>
+                <button onclick="clearGoal()" class="clear">Clear</button>
+            </div>
+
+            <div id="goal-result" class="result"></div>
+        </div>
+
+        <script src="script.js"></script>
+    </body>
+</html>
